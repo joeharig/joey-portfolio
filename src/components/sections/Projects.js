@@ -36,7 +36,7 @@ const Projects = props => {
                     buttons={[
                         {
                             type: 'View Code',
-                            link: 'https://github.com/joeyHarig/joeyharig.com'
+                            link: 'https://github.com/joeharig/joey-portfolio'
                         }
                     ]}
                 />
@@ -87,12 +87,8 @@ const Projects = props => {
                     ]}
                     buttons={[
                         {
-                            type: 'Visit Site',
-                            link: 'https://uselesscertifications.com'
-                        },
-                        {
                             type: 'View Code',
-                            link: 'https://github.com/joeyHarig/uselesscertifications'
+                            link: 'https://github.com/joeharig/uselesscertifications'
                         }
                     ]}
                 />
@@ -105,16 +101,7 @@ const Projects = props => {
                         "javascript",
                         "sass"
                     ]}
-                    buttons={[
-                        {
-                            type: 'Visit Site',
-                            link: 'https://joeyharig.github.io/pig/'
-                        },
-                        {
-                            type: 'View Code',
-                            link: 'https://github.com/joeyHarig/pig'
-                        }
-                    ]}
+                    buttons={[]}
                 />
                 <ProjectCard 
                     title="Traptris"
@@ -127,7 +114,7 @@ const Projects = props => {
                     buttons={[
                         {
                             type: 'View Code',
-                            link: 'https://github.com/joeyHarig/traptris'
+                            link: 'https://github.com/joeharig/traptris'
                         }
                     ]}
                 />

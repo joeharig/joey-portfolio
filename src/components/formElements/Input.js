@@ -56,6 +56,7 @@ const Input = props => {
         case 'text' : 
             element =
                 <input
+                    id={ id }
                     className={`${isValid ? 'valid' : ''}  input_text`} 
                     type={ id } 
                     name={ id } 
@@ -68,12 +69,13 @@ const Input = props => {
         case 'textarea' :
             element = 
                 <textarea
+                    id={ id }
                     className={`${isValid ? 'valid' : ''} input_textarea`}  
-                    type={ id } 
                     name={ id } 
                     placeholder={ props.placeholder }
                     rows="10"
                     onChange={ changeHandler }
+                    onBlur={ blurHandler }
                     value={ value }
                 />
             break;
@@ -94,11 +96,12 @@ const Input = props => {
     
     return (
         <div className="input-container">
+            <label className="sr-only" htmlFor={ id }>{ props.placeholder }</label>
             { element }
-            { !isValid & hasChanged ? (
-                    <label className="label-invalid" >
+            { !isValid && hasChanged ? (
+                    <p className="label-invalid" role="alert">
                         { errorText }
-                    </label>
+                    </p>
                 ) : (
                     null
                 )

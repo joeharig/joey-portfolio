@@ -10,12 +10,8 @@ const SocialLinks = () => {
                 icon="linkedin"
             />
             <SocialLink
-                link="https://github.com/joeyHarig"
+                link="https://github.com/joeharig"
                 icon="github"
-            />
-            <SocialLink
-                link="https://dribbble.com/joey_harig"
-                icon="dribble"
             />
         </div>
     );

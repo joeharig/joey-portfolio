@@ -21,17 +21,21 @@ const Nav = props => {
 
     const navHandler = () => setIsNavOpen(!isNavOpen);
 
-    const menuColorHandler = () => {
-        if (window.scrollY >= window.innerHeight && props.route === 'home') {
-            setMenuColor('colored');
-        } else if (window.scrollY >= window.innerHeight/9 && props.route !== 'home') {
-            setMenuColor('colored');
-        } else {
-            setMenuColor('');
-        }
-    };
+    useEffect(() => {
+        const menuColorHandler = () => {
+            let next = '';
+            if (window.scrollY >= window.innerHeight && props.route === 'home') {
+                next = 'colored';
+            } else if (window.scrollY >= window.innerHeight / 9 && props.route !== 'home') {
+                next = 'colored';
+            }
+            setMenuColor(current => (current === next ? current : next));
+        };
 
-    window.addEventListener('scroll', menuColorHandler);
+        menuColorHandler();
+        window.addEventListener('scroll', menuColorHandler);
+        return () => window.removeEventListener('scroll', menuColorHandler);
+    }, [props.route]);
 
     return (
         <div className="nav-container">

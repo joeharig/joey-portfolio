@@ -7,8 +7,16 @@
     flex-direction: column;
     justify-content: space-between;
     align-items: flex-end;
+    appearance: none;
+    background: transparent;
+    border: none;
+    padding: 0;
     transition: 0.2s;
     animation: fadein2 2s; // animation located in home.scss
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 6px;
+    }
     .menu-line {
         background: white;
         height: 5px;

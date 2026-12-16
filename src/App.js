@@ -4,16 +4,14 @@ import {
   Switch,
   BrowserRouter as Router
  } from 'react-router-dom';
- import ReactGA from 'react-ga';
 import ScrollToTop from './components/ScrollToTop';
 import LandingPage from './pages/LandingPage';
 import Blu360 from './pages/caseStudies/Blu360';
 import WhatTheHelp from './pages/caseStudies/WhatTheHelp';
 import DesignGallery from './pages/caseStudies/DesignGallery';
+import NotFound from './pages/NotFound';
 import Nav from './components/navigation/Nav';
 import Footer from './components/sections/Footer';
-
-ReactGA.initialize('UA-148592758-2');
 
 const App = () => {
   return (
@@ -33,9 +31,13 @@ const App = () => {
               <Nav route='' />
               <DesignGallery />
             </Route>
-            <Route path="/" >
+            <Route exact path="/" >
               <Nav route='home' />
               <LandingPage />
+            </Route>
+            <Route>
+              <Nav route='' />
+              <NotFound />
             </Route>
           </Switch>
         <Footer />

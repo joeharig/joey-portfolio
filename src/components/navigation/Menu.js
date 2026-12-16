@@ -4,15 +4,18 @@ import './menu.scss';
 
 const Menu = props => {
     return (
-        <div 
-            id="menu" 
+        <button
+            id="menu"
+            type="button"
             onClick={ props.navHandler }
             className={ props.isNavOpen ? "open" : "" }
+            aria-label="Menu"
+            aria-expanded={ props.isNavOpen }
         >
             <div className={ `menu-line ${props.menuColor}` } ></div>
             <div className={ `menu-line ${props.menuColor}` }  ></div>
             <div className={ `menu-line ${props.menuColor}` }  ></div>
-        </div>
+        </button>
     );
 };
 

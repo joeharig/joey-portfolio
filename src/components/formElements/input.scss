@@ -1,6 +1,7 @@
 @import '../../variables.scss';
 
 .input-container {
+    position: relative;
     margin-bottom: $margin-medium;
     input, textarea {
         width: 100%;
@@ -22,11 +23,22 @@
             opacity: 1;
         }
     }
-    label {
+    .label-invalid {
         margin-top: 48px;
         color: white;
         font-size: 0.75rem;
         font-weight: 300;
+    }
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
     }
 }
 
@@ -62,7 +74,7 @@
 @media (max-width: $phone) {
     .input-container {
         margin-bottom: $margin-small;
-        label {
+        .label-invalid {
             margin-top: 48px;
             color: white;
             font-size: 0.75rem;

@@ -1,11 +1,17 @@
 @import '../../variables.scss';
 
 .button {
+    display: inline-block;
     cursor: pointer;
     transition-duration: 0.2s;
     padding: 8px 12px;
     border-radius: 24px;
+    border-width: 2px;
+    border-style: none;
+    font-family: inherit;
     font-size: 1rem;
+    text-decoration: none;
+    line-height: inherit;
     &:hover {
         box-shadow: $box-shadow;
         transform: translateY(-1px);
@@ -48,7 +54,7 @@
 }
 
 @media (max-width: $tablet) {
-    button {
+    .button {
         &.button--with-icon {
             :first-child {
                 margin-right: 0px;
