@@ -2,14 +2,10 @@
 
 [build]
   command = "npm run build"
-  publish = "build"
+  publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "16"
-  NPM_FLAGS = "--legacy-peer-deps"
-  CI = "false"
-  GENERATE_SOURCEMAP = "false"
-  INLINE_RUNTIME_CHUNK = "false"
+  NODE_VERSION = "22"
 
 # Known client routes only. Anything else falls through to 404.html.
 [[redirects]]
@@ -36,7 +32,7 @@
     Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
 
 [[headers]]
-  for = "/static/*"
+  for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 

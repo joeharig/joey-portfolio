@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="theme-color" content="#ffffff">
+    <meta
+      name="description"
+      content="Joey Harig is a designer and developer. Selected projects in UI, UX, and front-end web development."
+    />
+    <link rel="canonical" href="https://joeyharig.com/" />
+    <meta property="og:title" content="Joey Harig's Portfolio" />
+    <meta
+      property="og:description"
+      content="Joey Harig is a designer and developer. Selected projects in UI, UX, and front-end web development."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://joeyharig.com/" />
+    <meta property="og:image" content="https://joeyharig.com/logo.png" />
+    <meta property="og:image:alt" content="Joey Harig monogram" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Joey Harig's Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Joey Harig is a designer and developer. Selected projects in UI, UX, and front-end web development."
+    />
+    <meta name="twitter:image" content="https://joeyharig.com/logo.png" />
+    <meta name="twitter:image:alt" content="Joey Harig monogram" />
+    <link rel="manifest" href="/manifest.json" />
+    <title>Joey Harig's Portfolio</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- A hidden for to both trick bots and connect to netlify forms -->
+    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+      <p>
+        <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+      </p>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="text" name="subject" />
+      <textarea name="message"></textarea>
+    </form>
+    <script type="module" src="/src/index.jsx"></script>
+  </body>
+</html>
