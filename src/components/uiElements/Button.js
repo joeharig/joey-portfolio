@@ -1,69 +1,58 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import ReactGA from 'react-ga';
 import Icon from '../icons/Icon';
 import './button.scss';
 
 
 const Button = props => {
 
-    const {type, link } = props;
+    const { type, link } = props;
 
-    const trackGAEvent = () => {
-        ReactGA.event({
-            category: 'Button Click',
-            action: `Visited ${link}`
-        });
-    };
-
-    let button;
     switch (type) {
         case 'View Code':
-            button = 
-                <a 
-                    href={link} 
+            return (
+                <a
+                    className="button button--outlined button--with-icon"
+                    href={link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={trackGAEvent}
                 >
-                    <button className="button button--outlined button--with-icon">
-                        <span>View Code</span>
-                        <Icon icon="github" />
-                    </button>
+                    <span>View Code</span>
+                    <Icon icon="github" />
                 </a>
-            break;
+            );
         case 'Case Study':
-            button = 
-                <Link 
+            return (
+                <Link
+                    className="button button--filled"
                     to={`/projects${link}`}
-                    onClick={trackGAEvent}
                 >
-                    <button className="button button--filled">Case Study</button>
-                </Link>;
-            break;
+                    Case Study
+                </Link>
+            );
         case 'View':
-            button = 
-                <Link 
+            return (
+                <Link
+                    className="button button--filled"
                     to={link}
-                    onClick={trackGAEvent}
                 >
-                    <button className="button button--filled">View</button>
-                </Link>;
-            break;
+                    View
+                </Link>
+            );
         case 'Visit Site':
-            button =
-            <a 
-                href={link}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={trackGAEvent}
-            > 
-                    <button className="button button--filled">Visit Site</button>
-            </a>
-            break;
-        default: button = <div/>;
+            return (
+                <a
+                    className="button button--filled"
+                    href={link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Visit Site
+                </a>
+            );
+        default:
+            return null;
     }
-    return button;
 };
 
 export default Button;

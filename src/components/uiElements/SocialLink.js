@@ -1,22 +1,20 @@
 import React from 'react';
-import ReactGA from 'react-ga';
 import Icon from '../icons/Icon';
 
+const LABELS = {
+    linkedin: 'LinkedIn',
+    github: 'GitHub',
+};
+
 const SocialLink = props => {
-    
-    const trackGAEvent = () => {
-        ReactGA.event({
-            category: 'Link Click',
-            action: `Visited ${props.icon} profile`
-        });
-    };
+    const label = LABELS[props.icon] || props.icon;
 
     return (
         <a 
             target="_blank"
             href={props.link}
             rel="noopener noreferrer"
-            onClick={trackGAEvent}
+            aria-label={label}
         >
             <Icon icon={props.icon} />
         </a>

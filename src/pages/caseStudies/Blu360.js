@@ -1,14 +1,9 @@
 import React from 'react';
-import ReactGA from 'react-ga';
 import Header from '../../components/uiElements/Header';
 import CoverPhoto from '../../photos/blu360-cover.png';
 import CaseStudySection from '../../components/sections/CaseStudySection';
 
-const Blu360 = () => {   
-
-    // Log pageview in GA
-    ReactGA.pageview(window.location.pathname + window.location.search);
-
+const Blu360 = () => {
     return (
         <div>
             <Header 
@@ -29,7 +24,7 @@ const Blu360 = () => {
                 <CaseStudySection 
                     type='img-txt'
                     img={ [CoverPhoto] }
-                    alt={['img']}
+                    alt={['BLU360 app screens on phones, including language selection, safety forms, and adding a project']}
                     content={
                         "The largest issue faced when making an enterprise application for non-salary employees was controlling user access. Craft workers didn’t have Microsoft or Google accounts to use as a way of authentication. Instead,  accounts needed to be managed internally. "
                     }

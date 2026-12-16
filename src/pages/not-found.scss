@@ -1,0 +1,28 @@
+@import '../variables.scss';
+
+.not-found {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: $margin-large $margin-medium;
+
+    h1 {
+        font-size: 3rem;
+        font-weight: 300;
+    }
+
+    p {
+        margin: $margin-small 0 $margin-large;
+        color: $color-grey-medium;
+    }
+
+    a {
+        background-color: $color-grey-dark;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 24px;
+    }
+}

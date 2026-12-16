@@ -1,10 +1,9 @@
-import React, { useCallback, useReducer } from 'react';
+import React, { useCallback, useReducer, useState } from 'react';
 import { 
     VALIDATOR_REQUIRE, 
     VALIDATOR_EMAIL, 
     VALIDATOR_MINLENGTH
 } from './validators';
-import ReactGA from 'react-ga';
 import Input from './Input';
 import './contact-form.scss';
 
@@ -58,6 +57,7 @@ const ContactForm = () => {
         },
         isValid: false
     });
+    const [status, setStatus] = useState('idle');
 
     const inputHandler = useCallback((id, value, isValid) => {
         dispatch({
@@ -68,12 +68,34 @@ const ContactForm = () => {
         });
     }, []);
 
-    const trackGAEvent = () => {
-        ReactGA.event({
-            category: 'Form Submission',
-            action: 'Contact Form Submitted'
-        });
+    const handleSubmit = async (event) => {
+        event.preventDefault();
+        if (!formState.isValid || status === 'sending') return;
+
+        setStatus('sending');
+        try {
+            const body = new URLSearchParams(new FormData(event.currentTarget)).toString();
+            const response = await fetch('/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body,
+            });
+            if (!response.ok) {
+                throw new Error('Form submission failed');
+            }
+            setStatus('success');
+        } catch (error) {
+            setStatus('error');
+        }
     };
+
+    if (status === 'success') {
+        return (
+            <p className="form-status" role="status">
+                Thanks, your message has been sent.
+            </p>
+        );
+    }
 
     return (
         <form 
@@ -81,12 +103,18 @@ const ContactForm = () => {
             name="contact"
             method="post"
             action="/"
+            onSubmit={handleSubmit}
         >
             <input 
                 type="hidden" 
                 name="form-name" 
                 value="contact" 
             />
+            <p hidden>
+                <label>
+                    Don't fill this out if you're human: <input name="bot-field" />
+                </label>
+            </p>
             <Input
                 type="text"
                 id="name"
@@ -122,11 +150,15 @@ const ContactForm = () => {
                 errorText="Please enter a valid message"
                 onInput={ inputHandler }
             />
+            { status === 'error' && (
+                <p className="form-status" role="alert">
+                    Something went wrong. Please try again.
+                </p>
+            )}
             <button
                 type="submit"
-                disabled={ !formState.isValid }
+                disabled={ !formState.isValid || status === 'sending' }
                 className={ `${formState.isValid ? "valid" : "disabled"} input_submit` }
-                onClick={trackGAEvent}
             >
                 Send
             </button>
